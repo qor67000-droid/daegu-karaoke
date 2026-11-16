@@ -43,7 +43,7 @@ export const routes: RouteDef[] = [
       businessReady()
         ? `대구 가라오케·노래방 | ${brand()} 공식 안내`
         : reservationReady()
-          ? "대구 가라오케 | 유흥주점·단란주점 예약 문의"
+          ? `대구 가라오케 | 유흥주점·단란주점 예약 문의 ${operator.phone}`
           : "대구 가라오케·노래방 가이드 — 업종 차이·지역·요금 확인법",
     description: () =>
       businessReady()

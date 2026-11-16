@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T09:59:23.273Z",
+  "generatedAt": "2026-11-16T10:09:48.429Z",
   "basePath": "/daegu-karaoke",
   "note": "로컬 실험실 측정. 실사용자(CrUX) 지표 아님",
   "results": [
@@ -2789,179 +2789,179 @@
   ],
   "perf": {
     "mobile /": {
-      "lcp": 288,
+      "lcp": 316,
       "cls": 0
     },
     "mobile /guide/": {
-      "lcp": 132,
+      "lcp": 156,
       "cls": 0
     },
     "mobile /guide/first-visit/": {
-      "lcp": 100,
-      "cls": 0
-    },
-    "mobile /guide/daegu-areas/": {
-      "lcp": 128,
-      "cls": 0
-    },
-    "mobile /reservation/": {
-      "lcp": 156,
-      "cls": 0
-    },
-    "mobile /yuheung-jujeom/": {
-      "lcp": 144,
-      "cls": 0
-    },
-    "mobile /danran-jujeom/": {
-      "lcp": 148,
-      "cls": 0
-    },
-    "mobile /about/": {
-      "lcp": 172,
-      "cls": 0
-    },
-    "mobile /rooms/": {
-      "lcp": 120,
-      "cls": 0
-    },
-    "mobile /price/": {
-      "lcp": 160,
-      "cls": 0
-    },
-    "mobile /location/": {
-      "lcp": 120,
-      "cls": 0
-    },
-    "mobile /contact/": {
-      "lcp": 108,
-      "cls": 0
-    },
-    "mobile /ja/": {
-      "lcp": 412,
-      "cls": 0
-    },
-    "mobile /ja/reservation/": {
-      "lcp": 172,
-      "cls": 0
-    },
-    "mobile /en/": {
-      "lcp": 156,
-      "cls": 0
-    },
-    "mobile /en/reservation/": {
       "lcp": 116,
       "cls": 0
     },
-    "mobile /zh-cn/": {
-      "lcp": 200,
-      "cls": 0
-    },
-    "mobile /zh-cn/reservation/": {
-      "lcp": 128,
-      "cls": 0
-    },
-    "mobile /zh-tw/": {
-      "lcp": 132,
-      "cls": 0
-    },
-    "mobile /zh-tw/reservation/": {
-      "lcp": 136,
-      "cls": 0
-    },
-    "mobile /zh-hk/": {
-      "lcp": 160,
-      "cls": 0
-    },
-    "mobile /zh-hk/reservation/": {
-      "lcp": 148,
-      "cls": 0
-    },
-    "desktop /": {
-      "lcp": 184,
-      "cls": 0
-    },
-    "desktop /guide/": {
-      "lcp": 196,
-      "cls": 0
-    },
-    "desktop /guide/first-visit/": {
-      "lcp": 152,
-      "cls": 0
-    },
-    "desktop /guide/daegu-areas/": {
-      "lcp": 144,
-      "cls": 0
-    },
-    "desktop /reservation/": {
-      "lcp": 152,
-      "cls": 0
-    },
-    "desktop /yuheung-jujeom/": {
-      "lcp": 152,
-      "cls": 0
-    },
-    "desktop /danran-jujeom/": {
-      "lcp": 236,
-      "cls": 0
-    },
-    "desktop /about/": {
+    "mobile /guide/daegu-areas/": {
       "lcp": 112,
       "cls": 0
     },
-    "desktop /rooms/": {
+    "mobile /reservation/": {
+      "lcp": 180,
+      "cls": 0
+    },
+    "mobile /yuheung-jujeom/": {
+      "lcp": 160,
+      "cls": 0
+    },
+    "mobile /danran-jujeom/": {
+      "lcp": 144,
+      "cls": 0
+    },
+    "mobile /about/": {
+      "lcp": 152,
+      "cls": 0
+    },
+    "mobile /rooms/": {
+      "lcp": 108,
+      "cls": 0
+    },
+    "mobile /price/": {
       "lcp": 132,
       "cls": 0
     },
+    "mobile /location/": {
+      "lcp": 92,
+      "cls": 0
+    },
+    "mobile /contact/": {
+      "lcp": 80,
+      "cls": 0
+    },
+    "mobile /ja/": {
+      "lcp": 192,
+      "cls": 0
+    },
+    "mobile /ja/reservation/": {
+      "lcp": 152,
+      "cls": 0
+    },
+    "mobile /en/": {
+      "lcp": 132,
+      "cls": 0
+    },
+    "mobile /en/reservation/": {
+      "lcp": 128,
+      "cls": 0
+    },
+    "mobile /zh-cn/": {
+      "lcp": 160,
+      "cls": 0
+    },
+    "mobile /zh-cn/reservation/": {
+      "lcp": 116,
+      "cls": 0
+    },
+    "mobile /zh-tw/": {
+      "lcp": 144,
+      "cls": 0
+    },
+    "mobile /zh-tw/reservation/": {
+      "lcp": 132,
+      "cls": 0
+    },
+    "mobile /zh-hk/": {
+      "lcp": 132,
+      "cls": 0
+    },
+    "mobile /zh-hk/reservation/": {
+      "lcp": 144,
+      "cls": 0
+    },
+    "desktop /": {
+      "lcp": 192,
+      "cls": 0
+    },
+    "desktop /guide/": {
+      "lcp": 128,
+      "cls": 0
+    },
+    "desktop /guide/first-visit/": {
+      "lcp": 128,
+      "cls": 0
+    },
+    "desktop /guide/daegu-areas/": {
+      "lcp": 176,
+      "cls": 0
+    },
+    "desktop /reservation/": {
+      "lcp": 160,
+      "cls": 0
+    },
+    "desktop /yuheung-jujeom/": {
+      "lcp": 132,
+      "cls": 0
+    },
+    "desktop /danran-jujeom/": {
+      "lcp": 136,
+      "cls": 0
+    },
+    "desktop /about/": {
+      "lcp": 152,
+      "cls": 0
+    },
+    "desktop /rooms/": {
+      "lcp": 144,
+      "cls": 0
+    },
     "desktop /price/": {
-      "lcp": 180,
+      "lcp": 116,
       "cls": 0
     },
     "desktop /location/": {
-      "lcp": 140,
+      "lcp": 108,
       "cls": 0
     },
     "desktop /contact/": {
-      "lcp": 168,
+      "lcp": 116,
       "cls": 0
     },
     "desktop /ja/": {
-      "lcp": 196,
+      "lcp": 216,
       "cls": 0
     },
     "desktop /ja/reservation/": {
-      "lcp": 152,
-      "cls": 0.004
-    },
-    "desktop /en/": {
-      "lcp": 180,
-      "cls": 0
-    },
-    "desktop /en/reservation/": {
-      "lcp": 136,
-      "cls": 0.003
-    },
-    "desktop /zh-cn/": {
-      "lcp": 168,
-      "cls": 0
-    },
-    "desktop /zh-cn/reservation/": {
-      "lcp": 176,
-      "cls": 0.004
-    },
-    "desktop /zh-tw/": {
-      "lcp": 188,
-      "cls": 0
-    },
-    "desktop /zh-tw/reservation/": {
       "lcp": 192,
       "cls": 0.004
     },
+    "desktop /en/": {
+      "lcp": 172,
+      "cls": 0
+    },
+    "desktop /en/reservation/": {
+      "lcp": 164,
+      "cls": 0.003
+    },
+    "desktop /zh-cn/": {
+      "lcp": 164,
+      "cls": 0
+    },
+    "desktop /zh-cn/reservation/": {
+      "lcp": 120,
+      "cls": 0.004
+    },
+    "desktop /zh-tw/": {
+      "lcp": 216,
+      "cls": 0
+    },
+    "desktop /zh-tw/reservation/": {
+      "lcp": 144,
+      "cls": 0.004
+    },
     "desktop /zh-hk/": {
-      "lcp": 212,
+      "lcp": 192,
       "cls": 0
     },
     "desktop /zh-hk/reservation/": {
-      "lcp": 140,
+      "lcp": 164,
       "cls": 0.004
     }
   }

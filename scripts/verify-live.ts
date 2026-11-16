@@ -202,7 +202,7 @@ async function main() {
     check("첫 화면 전화·문자·카카오톡 빠른 문의", quick.includes(`tel:${operator.phone?.replace(/[^0-9+]/g, "")}`) && quick.includes(`sms:${operator.smsNumber}`) && quick.includes(operator.kakaoUrl ?? "__"));
     check("첫 화면 유흥주점 예약 문의 → /reservation/?type=yuheung", hrefOf(home, "hero-type-yuheung") === `${rsvPath}?type=yuheung`, String(hrefOf(home, "hero-type-yuheung")));
     check("첫 화면 단란주점 예약 문의 → /reservation/?type=danran", hrefOf(home, "hero-type-danran") === `${rsvPath}?type=danran`, String(hrefOf(home, "hero-type-danran")));
-    check("홈 title '대구 가라오케 | 유흥주점·단란주점 예약 문의'", /<title>대구 가라오케 \| 유흥주점·단란주점 예약 문의<\/title>/.test(home));
+    check(`홈 title '대구 가라오케 | 유흥주점·단란주점 예약 문의 ${operator.phone}'`, home.includes(`<title>대구 가라오케 | 유흥주점·단란주점 예약 문의 ${operator.phone}</title>`));
     check("홈 H1 '대구 가라오케 예약 문의'", (home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() === "대구 가라오케 예약 문의");
     check("홈 유흥주점·단란주점 업종별 안내 카드", home.includes('data-testid="type-yuheung"') && home.includes('data-testid="type-danran"'));
     const rsvHtml = await (await get(LIVE + "/reservation/")).text();
