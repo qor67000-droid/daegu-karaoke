@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { operator, partners, reservationReady } from "@/lib/site";
+import { operator, partners, reservationReady, telHref } from "@/lib/site";
 import { buildMetadata, faqLd } from "@/lib/seo";
 import { legalNotice } from "@/lib/content";
 import { SubPage } from "@/components/subpage";
@@ -51,6 +51,21 @@ export default function ReservationPage() {
         <>
           대구 지역 유흥주점·단란주점 이용을 위한 <strong className="text-ivory">독립 운영 예약 문의 서비스</strong>입니다. 희망 업종과 날짜·시간·인원을
           남겨 주시면 운영자가 대구 수성구 제휴 매장의 이용 가능 여부를 확인해 연락드립니다. 제휴 매장은 운영자의 직영점이 아닙니다.
+          {operator.phone && (
+            <>
+              {" "}
+              전화 예약 문의는{" "}
+              <a
+                href={telHref(operator.phone)}
+                className="font-semibold whitespace-nowrap text-gold-2 underline underline-offset-4 hover:text-ivory"
+                data-track="click_call"
+                data-testid="lead-phone"
+              >
+                {operator.phone}
+              </a>
+              으로 하실 수 있습니다.
+            </>
+          )}
         </>
       }
     >

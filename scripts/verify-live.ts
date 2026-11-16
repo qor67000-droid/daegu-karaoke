@@ -222,6 +222,9 @@ async function main() {
       check(`${dp} 희망 업종 사전 선택·제휴 매장 업종 '확인 중'`, h.includes('data-default-type="' + (dp.startsWith("/yuheung") ? "yuheung" : "danran") + '"') && /data-testid="type-partner-status"[\s\S]{0,300}확인 중/.test(h));
       check(`${dp} hreflang 없음 (한국어 전용 페이지)`, !/<link[^>]*hreflang/i.test(h));
     }
+    const rsvKo = await (await get(LIVE + "/reservation/")).text();
+    check("/reservation/ title '대구 가라오케 예약 문의 010-2464-6135'", rsvKo.includes(`<title>대구 가라오케 예약 문의 ${operator.phone}</title>`));
+    check("/reservation/ 본문 전화번호 → tel 링크", hrefOf(rsvKo, "lead-phone") === `tel:${operator.phone?.replace(/[^0-9+]/g, "")}`);
     for (const l of publishedIntlLocales()) {
       const hp = localePath(l.key, "home");
       const rp = localePath(l.key, "reservation");

@@ -1,4 +1,4 @@
-import { site, brand, businessReady, isProduction, reservationReady } from "@/lib/site";
+import { site, operator, brand, businessReady, isProduction, reservationReady } from "@/lib/site";
 import { CONTENT } from "@/lib/i18n";
 import { localePath, publishedIntlLocales, type LocaleKey, type PageGroup } from "@/lib/i18n/locales";
 
@@ -100,7 +100,7 @@ export const routes: RouteDef[] = [
     kind: "service",
     nav: "예약 문의",
     group: "reservation",
-    title: () => "대구 유흥주점·단란주점 예약 문의 방법 | 대구 가라오케",
+    title: () => `대구 가라오케 예약 문의 ${operator.phone}`,
     description: () =>
       "희망 업종(유흥주점·단란주점)과 날짜·시간·인원을 남기면 대구 수성구 제휴 매장의 이용 가능 여부를 확인해 연락드립니다. 전화·문자·카카오톡·LINE·텔레그램으로 문의할 수 있습니다.",
     h1: () => "대구 유흥주점·단란주점 예약 문의",
