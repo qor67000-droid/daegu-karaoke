@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 const [out = "out", bp = "", port = "4173"] = process.argv.slice(2);
-const T = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".xml": "application/xml", ".txt": "text/plain" };
+const T = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".xml": "application/xml", ".txt": "text/plain", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".ico": "image/x-icon" };
 createServer((req, res) => {
   const url = decodeURIComponent(req.url.split("?")[0]);
   const nf = () => { res.writeHead(404, { "content-type": T[".html"] }); res.end(readFileSync(join(out, "404.html"))); };

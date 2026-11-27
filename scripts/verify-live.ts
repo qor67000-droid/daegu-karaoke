@@ -243,11 +243,15 @@ async function main() {
     check("홈 제휴 매장 더크라운: 상호·영업 형태·주소·운영자 직영 아님 고지", home.includes('data-testid="partner-facts"') && home.includes("더크라운") && home.includes("유흥주점영업") && home.includes("황금호텔 별관 3층") && home.includes("직영점이 아닌 제휴 매장"));
     check("홈 요금 비공개·추가 비용 및 부가세 별도 표시", home.includes("비공개 — 예약 문의 시 안내") && home.includes("추가 비용 및 부가세는 별도입니다."));
     check("홈 서비스 '무료' 표기 없음", !/(픽업|발렛|대리운전)[^<]{0,20}무료|무료[^<]{0,20}(픽업|발렛|대리운전)/.test(home));
-    const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]!));
-    const bar = ld.find((d) => d["@type"] === "BarOrPub");
-    check("홈 제휴 매장 JSON-LD(BarOrPub): 운영자와 별개, telephone·가격·좌표·별점 없음", !!bar && bar.name === "더크라운" && !("telephone" in bar) && !("priceRange" in bar) && !("geo" in bar) && !("aggregateRating" in bar));
-    for (const img of [].concat(bar?.image ?? [])) {
-      const r = await get(String(img));
+    const ld: Record<string, unknown>[] = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]!) as Record<string, unknown>);
+    const venueLd = ld.find((d) => d["@type"] === "BarOrPub");
+    check(
+      "홈 제휴 매장 JSON-LD(BarOrPub): 운영자와 별개, telephone·가격·좌표·별점 없음",
+      !!venueLd && venueLd.name === "더크라운" && !("telephone" in venueLd) && !("priceRange" in venueLd) && !("geo" in venueLd) && !("aggregateRating" in venueLd),
+    );
+    for (const img of ([] as unknown[]).concat(venueLd?.image ?? [])) {
+      // 구조화 데이터의 정규 URL → 지금 검증 중인 사이트 기준 경로로 요청
+      const r = await get(LIVE + String(img).slice(absoluteUrl("/").replace(/\/$/, "").length));
       check(`제휴 매장 사진 ${String(img).split("/").pop()} 200·image/webp`, r.ok && (r.headers.get("content-type") ?? "").includes("image/webp"), `${r.status} ${r.headers.get("content-type")}`);
     }
     check("홈 긴 비교표 제거 → 요약 + 상세 링크", !home.includes("<caption") && home.includes('data-testid="compare-summary"'));
