@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { site, partners, brand, fullAddress, isDev, businessReady, reservationReady } from "@/lib/site";
-import { buildMetadata, businessLd, faqLd, websiteLd } from "@/lib/seo";
-import { GENERAL_FAQ, NAME_NOTE, SERVICE_FAQ, businessFaq } from "@/lib/content";
+import { site, brand, fullAddress, isDev, businessReady, reservationReady } from "@/lib/site";
+import { buildMetadata, businessLd, faqLd, partnerLd, websiteLd } from "@/lib/seo";
+import { GENERAL_FAQ, NAME_NOTE, PARTNER_FAQ, SERVICE_FAQ, businessFaq } from "@/lib/content";
+import { PartnerVenueSection } from "@/components/partner-venue";
 import { DAEGU_AREAS } from "@/lib/guides";
 import { AmbientArt, JsonLd, MoreLink, Pending, Picture, SectionHeading } from "@/components/ui";
 import { ContactButtons, OperatorButtons, QuickContact } from "@/components/contact";
@@ -63,55 +64,15 @@ function AreasPreview() {
   );
 }
 
-/**
- * 제휴 매장: 실제 확인된 정보(위치)만 표시하고, 미확인 항목은 '확인 중'으로 둔다.
- * 상호·허가 업종·객실·가격·영업시간은 config/site.ts 의 partners 에 확인된 값이 들어올 때만 표시된다.
- */
-function PartnerSection() {
-  const p = partners[0];
-  if (!p) return null;
-  const mapUrl = `https://map.kakao.com/?q=${encodeURIComponent(p.mapQuery)}`;
-  const rows: [string, string | null][] = [
-    ["매장명", p.name],
-    ["허가 업종", p.licenseVerified ? p.licenseType : null],
-    ["영업시간", p.hours],
-    ["요금", p.priceNote],
-  ];
-  return (
-    <section aria-labelledby="partner" className="wrap py-16 sm:py-20">
-      <SectionHeading eyebrow="Partner venue" id="partner" title="제휴 매장 정보">
-        예약 문의를 연결하는 제휴 매장의 확인된 정보입니다. 확인되지 않은 항목은 지어내지 않고 ‘확인 중’으로 표시합니다.
-      </SectionHeading>
-      <div className="card grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
-        <div>
-          <p className="eyebrow mb-1">위치 (확인됨)</p>
-          <p className="text-lg">{p.address}</p>
-          <p className="mt-2 text-sm text-mute">제휴 매장 위치이며 예약 안내 서비스 운영자의 사업장 주소가 아닙니다. 제휴 매장은 운영자의 직영점이 아닙니다.</p>
-          <a href={mapUrl} target="_blank" rel="noopener" className="btn-ghost mt-5" data-track="click_directions">
-            카카오맵에서 위치 보기
-          </a>
-        </div>
-        <dl className="grid grid-cols-[6rem_1fr] gap-x-4 gap-y-3 text-sm" data-testid="partner-facts">
-          {rows.map(([k, v]) => (
-            <div key={k} className="contents">
-              <dt className="text-mute">{k}</dt>
-              <dd className={v ? "text-ivory" : "text-mute"}>{v ?? "확인 중 — 확인되면 게시합니다"}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
 /* ───────────────────────── 정보 모드 ───────────────────────── */
 function InfoHome() {
   const rsv = reservationReady();
-  const faq = rsv ? [...SERVICE_FAQ, ...GENERAL_FAQ] : GENERAL_FAQ;
+  const faq = rsv ? [...PARTNER_FAQ(), ...SERVICE_FAQ, ...GENERAL_FAQ] : GENERAL_FAQ;
   return (
     <>
       <JsonLd data={websiteLd()} />
       <JsonLd data={faqLd(faq)} />
+      {rsv && partnerLd() && <JsonLd data={partnerLd()!} />}
       <Hero
         eyebrow={rsv ? "Daegu Karaoke · Reservation Inquiry" : "Daegu · Karaoke & Noraebang Guide"}
         title={
@@ -202,6 +163,8 @@ function InfoHome() {
         }
       />
 
+      {rsv && <PartnerVenueSection />}
+
       {rsv && (
         <section aria-labelledby="reservation" className="wrap pt-4 pb-16 sm:pb-20">
           <div className="card grain p-8 sm:p-12">
@@ -273,6 +236,7 @@ function InfoHome() {
               <p className="mt-3 text-sm text-mute">유흥종사자 없이 일행끼리 술과 노래를 즐기는 주점입니다. 회식·모임 2차에 많이 찾습니다.</p>
               <ul className="mt-4 space-y-2 text-sm text-mute">
                 <li>· 확인해 드리는 것: 단란주점 허가 여부, 날짜·시간·인원 수용 여부, 요금·연장 기준, 결제 수단</li>
+                <li>· 현재 확인된 제휴 매장(더크라운)은 유흥주점이라, 단란주점으로 허가된 제휴 매장이 확인되면 따로 안내합니다.</li>
               </ul>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/reservation/?type=danran" className="btn-gold" data-track="click_reservation_intent_danran">
@@ -286,8 +250,6 @@ function InfoHome() {
           </div>
         </section>
       )}
-
-      {rsv && <PartnerSection />}
 
       <section aria-labelledby="steps" className="wrap py-16 sm:py-20">
         <SectionHeading eyebrow="Process" id="steps" title="예약부터 이용까지 절차" />

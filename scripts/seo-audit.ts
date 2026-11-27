@@ -18,6 +18,7 @@ import { mode, baseUrl, absoluteUrl, basePath, site, operator, partners, busines
 import { routes, isIndexable, isPublished, routeLocale } from "@/lib/routes";
 import { hreflangMap } from "@/lib/seo";
 import { CONTENT } from "@/lib/i18n";
+import { PARTNER_TEXT } from "@/lib/i18n/partner-text";
 import { LOCALES, getLocale, publishedIntlLocales } from "@/lib/i18n/locales";
 import { useFixture } from "@/lib/env";
 
@@ -112,7 +113,7 @@ const canonicals = new Map<string, string>();
 /** 페이지별 출력된 hreflang 링크 (route → {hreflang: url}) */
 const hreflangOut = new Map<string, Record<string, string>>();
 /** 외국어 페이지에서 제휴 매장 주소 옆에 있어야 하는 고지 문구 */
-const PARTNER_DISCLAIMERS = [/사업장 주소가 아닙니다|직영점이 아닙니다/, ...Object.values(CONTENT).map((c) => c.rsv.partnerDisclaimer)];
+const PARTNER_DISCLAIMERS = [/사업장 주소가 아닙니다|직영점이 아닙니다/, ...Object.values(CONTENT).map((c) => c.rsv.partnerDisclaimer), ...Object.values(PARTNER_TEXT).map((t) => t.disclaimer)];
 /** 서버 없이 예약 접수·확정 완료로 표시하는 문구 (언어별) */
 const FAKE_DONE = [
   /예약(이)?\s?(완료|접수\s?완료|접수되었습니다|확정되었습니다)|저장되었습니다|접수되었습니다/,
@@ -271,7 +272,22 @@ for (const file of pages) {
     const types: string[] = [].concat(data["@type"] ?? []);
     if (!types.length) add("error", route, "jsonld", "@type 없음");
     const isBiz = types.some((t) => /LocalBusiness|BarOrPub|EntertainmentBusiness|NightClub|Restaurant/.test(t));
-    if (isBiz) {
+    const isPartner = isBiz && String(data["@id"] ?? "").endsWith("#partner-the-crown");
+    if (isPartner) {
+      // 제휴 매장: 운영자와 별개 엔터티. 매장 공식 번호가 아닌 예약 번호를 telephone 으로 넣지 않으며, 미확인 값(좌표·가격·별점·영업요일) 금지
+      const pv = partners[0];
+      if (!pv?.name || !pv.licenseVerified || !pv.publishConsent) add("error", route, "jsonld", "미확인 제휴 매장 JSON-LD 출력");
+      if (data.name !== pv?.name) add("error", route, "jsonld", `제휴 매장 name 불일치: ${data.name}`);
+      if (!data.address?.streetAddress) add("error", route, "jsonld", "제휴 매장 address 누락");
+      for (const k of ["telephone", "geo", "priceRange", "openingHours", "openingHoursSpecification", "aggregateRating", "review", "url", "provider", "publisher", "parentOrganization"])
+        if (data[k] !== undefined) add("error", route, "jsonld", `제휴 매장 JSON-LD 에 금지 항목: ${k}`);
+      if (JSON.stringify(data).includes((operator.phone ?? "###").replace(/-/g, ""))) add("error", route, "jsonld", "제휴 매장 JSON-LD 에 운영자 예약 번호 포함");
+      for (const img of [].concat(data.image ?? [])) {
+        const sp = sitePath(String(img));
+        const rel = sp && basePath ? sp.slice(basePath.length) : sp;
+        if (!rel || !existsSync(join(OUT, rel))) add("error", route, "jsonld", `제휴 매장 image 파일 없음: ${img}`);
+      }
+    } else if (isBiz) {
       if (!businessReady()) add("error", route, "jsonld", "업체 정보 미확인 상태에서 업체 JSON-LD 출력");
       for (const k of ["name", "address", "telephone", "url"]) if (!data[k]) add("error", route, "jsonld", `업체 JSON-LD ${k} 누락`);
       if (data.url && data.url !== absoluteUrl("/")) add("error", route, "jsonld", `업체 url이 정규 홈과 다름: ${data.url}`);

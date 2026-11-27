@@ -34,7 +34,7 @@ echo "── render"
 NODE_OPTIONS="--require $(pwd)/tools/offline/css-hook.cjs" $TSX tools/offline/render.tsx "$OUT"
 node tools/offline/build-css.mjs "$OUT"
 "$TOOLS/.bin/esbuild" tools/offline/client-entry.tsx --bundle --minify --format=iife --jsx=automatic \
-  --define:process.env.NODE_ENV='"production"' --alias:@=. --outfile="$OUT/_next/static/chunks/client.js" --log-level=warning
+  --define:process.env.NODE_ENV='"production"' --define:process.env.NEXT_PUBLIC_BASE_PATH="\"${BASE_PATH:-}\"" --alias:@=. --outfile="$OUT/_next/static/chunks/client.js" --log-level=warning
 $TSX scripts/postbuild-pages.ts "$OUT"
 
 echo "── seo:audit"

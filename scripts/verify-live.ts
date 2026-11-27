@@ -207,7 +207,7 @@ async function main() {
     check("홈 유흥주점·단란주점 업종별 안내 카드", home.includes('data-testid="type-yuheung"') && home.includes('data-testid="type-danran"'));
     const rsvHtml = await (await get(LIVE + "/reservation/")).text();
     check("예약 페이지 희망 업종 선택", rsvHtml.includes('data-testid="rsv-type-yuheung"') && rsvHtml.includes('data-testid="rsv-type-danran"') && rsvHtml.includes('data-testid="rsv-type-any"'));
-    check("제휴 매장 업종 '확인 중' 표시 (미확인 업종 단정 금지)", /data-testid="partner-license"[^>]*>확인 중/.test(rsvHtml));
+    check("예약 페이지 제휴 매장 업종 = 확인된 값(유흥주점)", /data-testid="partner-license"[^>]*>유흥주점</.test(rsvHtml));
     const bar = home.match(/aria-label="빠른 연락"[\s\S]*?<\/nav>/)?.[0] ?? "";
     check("모바일 하단 예약·전화·카카오톡 버튼", bar.includes(`href="${rsvPath}"`) && bar.includes("tel:") && bar.includes(operator.kakaoUrl ?? "__"));
     // 공개 정보 페이지 본문(main)에서 예약 페이지로 이어지는 링크
@@ -219,7 +219,8 @@ async function main() {
     check("홈 → 대구 유흥주점·단란주점 상세 링크", hrefOf(home, "detail-yuheung") === new URL(absoluteUrl("/yuheung-jujeom/")).pathname && hrefOf(home, "detail-danran") === new URL(absoluteUrl("/danran-jujeom/")).pathname);
     for (const dp of ["/yuheung-jujeom/", "/danran-jujeom/"]) {
       const h = await (await get(LIVE + dp)).text();
-      check(`${dp} 희망 업종 사전 선택·제휴 매장 업종 '확인 중'`, h.includes('data-default-type="' + (dp.startsWith("/yuheung") ? "yuheung" : "danran") + '"') && /data-testid="type-partner-status"[\s\S]{0,300}확인 중/.test(h));
+      const st = h.match(/data-testid="type-partner-status"[\s\S]{0,600}?<\/p>/)?.[0] ?? "";
+      check(`${dp} 희망 업종 사전 선택·제휴 매장 업종 안내`, h.includes('data-default-type="' + (dp.startsWith("/yuheung") ? "yuheung" : "danran") + '"') && (dp.startsWith("/yuheung") ? st.includes("더크라운") && st.includes("유흥주점") : st.includes("연결하지 않습니다")));
       check(`${dp} hreflang 없음 (한국어 전용 페이지)`, !/<link[^>]*hreflang/i.test(h));
     }
     const rsvKo = await (await get(LIVE + "/reservation/")).text();
@@ -235,12 +236,22 @@ async function main() {
       const main = rh.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
       const links = [`tel:${operator.phone?.replace(/[^0-9+]/g, "")}`, `sms:${operator.smsNumber}`, operator.kakaoUrl, operator.lineUrl, operator.telegramUrl];
       check(`${rp} 전화·문자·카카오톡·LINE·텔레그램 링크 그대로`, links.every((x) => x && main.includes(`href="${x}"`)));
-      check(`${rp} 업종 선택·제휴 매장 업종 '확인 중'`, rh.includes('data-testid="rsv-type-danran"') && /data-testid="partner-license"[^>]*>[^<]*(確認中|確認中|确认中|Being verified|確認中)/.test(rh));
+      check(`${rp} 업종 선택·제휴 매장(The Crown) 업종 표시`, rh.includes('data-testid="rsv-type-danran"') && /data-testid="partner-license"[^>]*>[^<]*The Crown|data-testid="partner-license"[^>]*>[^<]*ザ・クラウン/.test(rh));
+      check(`${hp} 제휴 매장 소개·사진 4장·추가 비용 별도`, h.includes('data-testid="partner-full"') && (h.match(/\/images\/the-crown\/[a-z-]+-640\.webp/g) ?? []).length >= 4 && h.includes('data-testid="partner-extra"'));
     }
-    const ids = ["reservation", "intent", "partner", "steps", "compare", "areas", "faq"].map((id) => home.indexOf(`id="${id}"`));
-    check("홈 제휴 매장: 위치·운영자 주소 아님 고지·미확인 항목 '확인 중'", home.includes('data-testid="partner-facts"') && home.includes("사업장 주소가 아닙니다") && (home.match(/확인 중 — 확인되면 게시합니다/g) ?? []).length >= 1);
+    const ids = ["partner", "reservation", "intent", "steps", "compare", "areas", "faq"].map((id) => home.indexOf(`id="${id}"`));
+    check("홈 제휴 매장 더크라운: 상호·영업 형태·주소·운영자 직영 아님 고지", home.includes('data-testid="partner-facts"') && home.includes("더크라운") && home.includes("유흥주점영업") && home.includes("황금호텔 별관 3층") && home.includes("직영점이 아닌 제휴 매장"));
+    check("홈 요금 비공개·추가 비용 및 부가세 별도 표시", home.includes("비공개 — 예약 문의 시 안내") && home.includes("추가 비용 및 부가세는 별도입니다."));
+    check("홈 서비스 '무료' 표기 없음", !/(픽업|발렛|대리운전)[^<]{0,20}무료|무료[^<]{0,20}(픽업|발렛|대리운전)/.test(home));
+    const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]!));
+    const bar = ld.find((d) => d["@type"] === "BarOrPub");
+    check("홈 제휴 매장 JSON-LD(BarOrPub): 운영자와 별개, telephone·가격·좌표·별점 없음", !!bar && bar.name === "더크라운" && !("telephone" in bar) && !("priceRange" in bar) && !("geo" in bar) && !("aggregateRating" in bar));
+    for (const img of [].concat(bar?.image ?? [])) {
+      const r = await get(String(img));
+      check(`제휴 매장 사진 ${String(img).split("/").pop()} 200·image/webp`, r.ok && (r.headers.get("content-type") ?? "").includes("image/webp"), `${r.status} ${r.headers.get("content-type")}`);
+    }
     check("홈 긴 비교표 제거 → 요약 + 상세 링크", !home.includes("<caption") && home.includes('data-testid="compare-summary"'));
-    check("홈 섹션 순서: 예약 안내 → 업종 선택 → 제휴 매장 → 이용 절차 → 업종 요약 → 지역 → FAQ", ids.every((v, i) => v > 0 && (i === 0 || v > ids[i - 1]!)));
+    check("홈 섹션 순서: 제휴 매장 → 예약 안내 → 업종 선택 → 이용 절차 → 업종 요약 → 지역 → FAQ", ids.every((v, i) => v > 0 && (i === 0 || v > ids[i - 1]!)));
   }
   const nf = await get(LIVE + "/__no_such_page__/", "manual");
   check("없는 경로 404", nf.status === 404, String(nf.status));

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T10:09:48.429Z",
+  "generatedAt": "2026-11-27T13:17:50.153Z",
   "basePath": "/daegu-karaoke",
   "note": "로컬 실험실 측정. 실사용자(CrUX) 지표 아님",
   "results": [
@@ -1081,7 +1081,7 @@
     {
       "name": "mobile 빠른 날짜 '내일' 선택",
       "ok": true,
-      "detail": "2026-11-17"
+      "detail": "2026-11-28"
     },
     {
       "name": "mobile 문자 문의 링크 생성",
@@ -1158,9 +1158,27 @@
       "detail": "대구 가라오케 예약 문의"
     },
     {
-      "name": "mobile 예약 안내 → 업종 선택 → 제휴 매장 → 이용 절차 → 업종 요약 → 지역 → FAQ 순서",
+      "name": "mobile 제휴 매장 → 예약 안내 → 업종 선택 → 이용 절차 → 업종 요약 → 지역 → FAQ 순서",
       "ok": true,
-      "detail": "1312 < 2685 < 3829 < 4637 < 5710 < 6489 < 7511"
+      "detail": "1327 < 3487 < 4860 < 6072 < 7145 < 7925 < 8946"
+    },
+    {
+      "name": "mobile 제휴 매장 사진 4장 실제 로딩",
+      "ok": true,
+      "detail": "daegu-the-crown-room-black-leather-sofa-red-lattice-wall-640.webp:195 daegu-the-crown-room-beige-tufted-sofa-amber-ceiling-640.webp:195 daegu-the-crown-room-white-leather-sofa-striped-ceiling-640.webp:195 daegu-the-crown-room-silver-velvet-sofa-red-cove-light-640.webp:195"
+    },
+    {
+      "name": "mobile 사진 alt 고유·비어 있지 않음",
+      "ok": true
+    },
+    {
+      "name": "mobile 사진 width/height 명시·원본 비율 유지·lazy",
+      "ok": true
+    },
+    {
+      "name": "mobile 사진 확대 보기 열기·닫기",
+      "ok": true,
+      "detail": "open=true w=1086 closed=true"
     },
     {
       "name": "mobile 예약 문의하기 클릭 → 예약 페이지 이동",
@@ -1202,8 +1220,9 @@
       "ok": true
     },
     {
-      "name": "mobile /yuheung-jujeom/ 제휴 매장 업종 미확인 표시",
-      "ok": true
+      "name": "mobile /yuheung-jujeom/ 제휴 매장 업종 안내 (유흥주점만 연결)",
+      "ok": true,
+      "detail": "제휴 매장 더크라운은 대구광역시 수성구청의 유흥주점 영업허가를 받은 매장입니다. 이 업종으로 예약 문의를 연"
     },
     {
       "name": "mobile /yuheung-jujeom/ 문자 본문에 '희망 업종: 유흥주점'",
@@ -1219,8 +1238,9 @@
       "ok": true
     },
     {
-      "name": "mobile /danran-jujeom/ 제휴 매장 업종 미확인 표시",
-      "ok": true
+      "name": "mobile /danran-jujeom/ 제휴 매장 업종 안내 (유흥주점만 연결)",
+      "ok": true,
+      "detail": "현재 확인된 제휴 매장 더크라운은 유흥주점으로 허가된 매장이라 단란주점 예약으로는 연결하지 않습니다. 단란주"
     },
     {
       "name": "mobile /danran-jujeom/ 문자 본문에 '희망 업종: 단란주점'",
@@ -2243,7 +2263,7 @@
     {
       "name": "desktop 빠른 날짜 '내일' 선택",
       "ok": true,
-      "detail": "2026-11-17"
+      "detail": "2026-11-28"
     },
     {
       "name": "desktop 문자 문의 링크 생성",
@@ -2320,9 +2340,27 @@
       "detail": "대구 가라오케 예약 문의"
     },
     {
-      "name": "desktop 예약 안내 → 업종 선택 → 제휴 매장 → 이용 절차 → 업종 요약 → 지역 → FAQ 순서",
+      "name": "desktop 제휴 매장 → 예약 안내 → 업종 선택 → 이용 절차 → 업종 요약 → 지역 → FAQ 순서",
       "ok": true,
-      "detail": "944 < 1702 < 2411 < 3021 < 3585 < 4106 < 4801"
+      "detail": "959 < 2345 < 3103 < 3861 < 4425 < 4945 < 5641"
+    },
+    {
+      "name": "desktop 제휴 매장 사진 4장 실제 로딩",
+      "ok": true,
+      "detail": "daegu-the-crown-room-black-leather-sofa-red-lattice-wall-640.webp:341 daegu-the-crown-room-beige-tufted-sofa-amber-ceiling-640.webp:341 daegu-the-crown-room-white-leather-sofa-striped-ceiling-640.webp:341 daegu-the-crown-room-silver-velvet-sofa-red-cove-light-640.webp:341"
+    },
+    {
+      "name": "desktop 사진 alt 고유·비어 있지 않음",
+      "ok": true
+    },
+    {
+      "name": "desktop 사진 width/height 명시·원본 비율 유지·lazy",
+      "ok": true
+    },
+    {
+      "name": "desktop 사진 확대 보기 열기·닫기",
+      "ok": true,
+      "detail": "open=true w=1086 closed=true"
     },
     {
       "name": "desktop 예약 문의하기 클릭 → 예약 페이지 이동",
@@ -2353,8 +2391,9 @@
       "ok": true
     },
     {
-      "name": "desktop /yuheung-jujeom/ 제휴 매장 업종 미확인 표시",
-      "ok": true
+      "name": "desktop /yuheung-jujeom/ 제휴 매장 업종 안내 (유흥주점만 연결)",
+      "ok": true,
+      "detail": "제휴 매장 더크라운은 대구광역시 수성구청의 유흥주점 영업허가를 받은 매장입니다. 이 업종으로 예약 문의를 연"
     },
     {
       "name": "desktop /yuheung-jujeom/ 문자 본문에 '희망 업종: 유흥주점'",
@@ -2370,8 +2409,9 @@
       "ok": true
     },
     {
-      "name": "desktop /danran-jujeom/ 제휴 매장 업종 미확인 표시",
-      "ok": true
+      "name": "desktop /danran-jujeom/ 제휴 매장 업종 안내 (유흥주점만 연결)",
+      "ok": true,
+      "detail": "현재 확인된 제휴 매장 더크라운은 유흥주점으로 허가된 매장이라 단란주점 예약으로는 연결하지 않습니다. 단란주"
     },
     {
       "name": "desktop /danran-jujeom/ 문자 본문에 '희망 업종: 단란주점'",
@@ -2789,11 +2829,11 @@
   ],
   "perf": {
     "mobile /": {
-      "lcp": 316,
+      "lcp": 184,
       "cls": 0
     },
     "mobile /guide/": {
-      "lcp": 156,
+      "lcp": 128,
       "cls": 0
     },
     "mobile /guide/first-visit/": {
@@ -2801,167 +2841,167 @@
       "cls": 0
     },
     "mobile /guide/daegu-areas/": {
-      "lcp": 112,
+      "lcp": 140,
       "cls": 0
     },
     "mobile /reservation/": {
-      "lcp": 180,
+      "lcp": 124,
       "cls": 0
     },
     "mobile /yuheung-jujeom/": {
-      "lcp": 160,
+      "lcp": 148,
       "cls": 0
     },
     "mobile /danran-jujeom/": {
-      "lcp": 144,
+      "lcp": 140,
       "cls": 0
     },
     "mobile /about/": {
-      "lcp": 152,
+      "lcp": 76,
       "cls": 0
     },
     "mobile /rooms/": {
-      "lcp": 108,
+      "lcp": 100,
       "cls": 0
     },
     "mobile /price/": {
-      "lcp": 132,
+      "lcp": 104,
       "cls": 0
     },
     "mobile /location/": {
-      "lcp": 92,
+      "lcp": 188,
       "cls": 0
     },
     "mobile /contact/": {
-      "lcp": 80,
+      "lcp": 92,
       "cls": 0
     },
     "mobile /ja/": {
-      "lcp": 192,
+      "lcp": 272,
       "cls": 0
     },
     "mobile /ja/reservation/": {
-      "lcp": 152,
-      "cls": 0
-    },
-    "mobile /en/": {
-      "lcp": 132,
-      "cls": 0
-    },
-    "mobile /en/reservation/": {
-      "lcp": 128,
-      "cls": 0
-    },
-    "mobile /zh-cn/": {
-      "lcp": 160,
-      "cls": 0
-    },
-    "mobile /zh-cn/reservation/": {
-      "lcp": 116,
-      "cls": 0
-    },
-    "mobile /zh-tw/": {
-      "lcp": 144,
-      "cls": 0
-    },
-    "mobile /zh-tw/reservation/": {
-      "lcp": 132,
-      "cls": 0
-    },
-    "mobile /zh-hk/": {
-      "lcp": 132,
-      "cls": 0
-    },
-    "mobile /zh-hk/reservation/": {
-      "lcp": 144,
-      "cls": 0
-    },
-    "desktop /": {
-      "lcp": 192,
-      "cls": 0
-    },
-    "desktop /guide/": {
-      "lcp": 128,
-      "cls": 0
-    },
-    "desktop /guide/first-visit/": {
-      "lcp": 128,
-      "cls": 0
-    },
-    "desktop /guide/daegu-areas/": {
-      "lcp": 176,
-      "cls": 0
-    },
-    "desktop /reservation/": {
-      "lcp": 160,
-      "cls": 0
-    },
-    "desktop /yuheung-jujeom/": {
-      "lcp": 132,
-      "cls": 0
-    },
-    "desktop /danran-jujeom/": {
-      "lcp": 136,
-      "cls": 0
-    },
-    "desktop /about/": {
-      "lcp": 152,
-      "cls": 0
-    },
-    "desktop /rooms/": {
-      "lcp": 144,
-      "cls": 0
-    },
-    "desktop /price/": {
-      "lcp": 116,
-      "cls": 0
-    },
-    "desktop /location/": {
-      "lcp": 108,
-      "cls": 0
-    },
-    "desktop /contact/": {
-      "lcp": 116,
-      "cls": 0
-    },
-    "desktop /ja/": {
-      "lcp": 216,
-      "cls": 0
-    },
-    "desktop /ja/reservation/": {
-      "lcp": 192,
-      "cls": 0.004
-    },
-    "desktop /en/": {
       "lcp": 172,
       "cls": 0
     },
-    "desktop /en/reservation/": {
-      "lcp": 164,
-      "cls": 0.003
-    },
-    "desktop /zh-cn/": {
-      "lcp": 164,
+    "mobile /en/": {
+      "lcp": 124,
       "cls": 0
     },
-    "desktop /zh-cn/reservation/": {
-      "lcp": 120,
-      "cls": 0.004
-    },
-    "desktop /zh-tw/": {
-      "lcp": 216,
+    "mobile /en/reservation/": {
+      "lcp": 156,
       "cls": 0
     },
-    "desktop /zh-tw/reservation/": {
-      "lcp": 144,
-      "cls": 0.004
+    "mobile /zh-cn/": {
+      "lcp": 292,
+      "cls": 0
     },
-    "desktop /zh-hk/": {
+    "mobile /zh-cn/reservation/": {
       "lcp": 192,
       "cls": 0
     },
+    "mobile /zh-tw/": {
+      "lcp": 200,
+      "cls": 0
+    },
+    "mobile /zh-tw/reservation/": {
+      "lcp": 156,
+      "cls": 0
+    },
+    "mobile /zh-hk/": {
+      "lcp": 212,
+      "cls": 0
+    },
+    "mobile /zh-hk/reservation/": {
+      "lcp": 204,
+      "cls": 0
+    },
+    "desktop /": {
+      "lcp": 212,
+      "cls": 0
+    },
+    "desktop /guide/": {
+      "lcp": 184,
+      "cls": 0
+    },
+    "desktop /guide/first-visit/": {
+      "lcp": 208,
+      "cls": 0
+    },
+    "desktop /guide/daegu-areas/": {
+      "lcp": 128,
+      "cls": 0
+    },
+    "desktop /reservation/": {
+      "lcp": 148,
+      "cls": 0
+    },
+    "desktop /yuheung-jujeom/": {
+      "lcp": 204,
+      "cls": 0
+    },
+    "desktop /danran-jujeom/": {
+      "lcp": 172,
+      "cls": 0
+    },
+    "desktop /about/": {
+      "lcp": 120,
+      "cls": 0
+    },
+    "desktop /rooms/": {
+      "lcp": 116,
+      "cls": 0
+    },
+    "desktop /price/": {
+      "lcp": 128,
+      "cls": 0
+    },
+    "desktop /location/": {
+      "lcp": 136,
+      "cls": 0
+    },
+    "desktop /contact/": {
+      "lcp": 128,
+      "cls": 0
+    },
+    "desktop /ja/": {
+      "lcp": 224,
+      "cls": 0
+    },
+    "desktop /ja/reservation/": {
+      "lcp": 168,
+      "cls": 0.004
+    },
+    "desktop /en/": {
+      "lcp": 156,
+      "cls": 0
+    },
+    "desktop /en/reservation/": {
+      "lcp": 140,
+      "cls": 0.003
+    },
+    "desktop /zh-cn/": {
+      "lcp": 216,
+      "cls": 0
+    },
+    "desktop /zh-cn/reservation/": {
+      "lcp": 152,
+      "cls": 0.004
+    },
+    "desktop /zh-tw/": {
+      "lcp": 212,
+      "cls": 0
+    },
+    "desktop /zh-tw/reservation/": {
+      "lcp": 140,
+      "cls": 0.004
+    },
+    "desktop /zh-hk/": {
+      "lcp": 160,
+      "cls": 0
+    },
     "desktop /zh-hk/reservation/": {
-      "lcp": 164,
+      "lcp": 184,
       "cls": 0.004
     }
   }

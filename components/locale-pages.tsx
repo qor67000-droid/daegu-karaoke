@@ -9,6 +9,8 @@ import { AmbientArt, JsonLd, SectionHeading } from "@/components/ui";
 import { OperatorButtons, QuickContact } from "@/components/contact";
 import { FaqList } from "@/components/sections";
 import { ReservationForm } from "@/components/reservation-form";
+import { PartnerVenueSection } from "@/components/partner-venue";
+import { PARTNER_TEXT } from "@/lib/i18n/partner-text";
 
 /**
  * 외국어 홈·예약 페이지. 문구는 전부 lib/i18n/content/{locale}.ts 에서 가져온다.
@@ -146,6 +148,8 @@ export function LocaleHome({ locale }: { locale: IntlLocaleKey }) {
         </div>
       </section>
 
+      {rsv && <PartnerVenueSection locale={locale} opLabels={operatorLabels(locale)} />}
+
       {rsv && (
         <section aria-labelledby="reservation" className="wrap pt-4 pb-16 sm:pb-20">
           <div className="card grain p-8 sm:p-12">
@@ -263,6 +267,7 @@ export function LocaleReservation({ locale }: { locale: IntlLocaleKey }) {
   const c = CONTENT[locale];
   const r = c.rsv;
   const p = partners[0];
+  const pt = PARTNER_TEXT[locale];
   const mapUrl = p ? `https://map.kakao.com/?q=${encodeURIComponent(p.mapQuery)}` : null;
   return (
     <>
@@ -332,16 +337,28 @@ export function LocaleReservation({ locale }: { locale: IntlLocaleKey }) {
                   <dd className="text-lg">{r.partnerAddressLocal}</dd>
                   <dd className="text-sm text-mute" lang="ko">
                     {p.address}
+                    {p.addressDetail ? `, ${p.addressDetail}` : ""}
                   </dd>
                 </div>
                 <div>
                   <dt className="eyebrow mb-1">{r.partnerLicense}</dt>
                   <dd className="text-sm" data-testid="partner-license">
-                    {p.licenseVerified && p.licenseType ? p.licenseType : r.partnerLicensePending}
+                    {p.licenseVerified && p.licenseType ? `${pt.name} · ${pt.license}` : r.partnerLicensePending}
                   </dd>
                 </div>
                 <div>
-                  <dd className="text-sm text-mute">{r.partnerInfo}</dd>
+                  <dd className="text-sm text-mute">
+                    {p.licenseVerified && p.name ? (
+                      <>
+                        {pt.labels.hours}: {pt.hours} · {pt.labels.rooms}: {pt.rooms} · {pt.labels.price}: {pt.price} {pt.extra}{" "}
+                        <Link href={`${localePath(locale, "home")}#partner`} className="text-gold-2 underline underline-offset-4 hover:text-ivory">
+                          {pt.photosTitle}
+                        </Link>
+                      </>
+                    ) : (
+                      r.partnerInfo
+                    )}
+                  </dd>
                 </div>
               </dl>
               {mapUrl && (

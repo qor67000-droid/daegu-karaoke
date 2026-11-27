@@ -36,9 +36,16 @@ export function TypeInquiry({ type, label }: { type: Exclude<VenueTypeKey, "any"
         희망 업종이 ‘{label}’로 선택되어 있습니다. 날짜·시간·인원을 고르면 문의 문장이 만들어지고, 문자·메신저·전화로 직접 보내시면 됩니다.
       </SectionHeading>
       <p className="mb-5 rounded-xl border border-line bg-ink/60 p-4 text-sm text-mute" data-testid="type-partner-status">
-        {verified ? (
+        {verified && p!.licenseType === label ? (
           <>
-            현재 제휴 매장의 허가 업종: <strong className="text-ivory">{p!.licenseType}</strong>
+            제휴 매장 <strong className="text-ivory">{p!.name ?? ""}</strong>은 {p!.licenseAuthority ?? "관할 구청"}의{" "}
+            <strong className="text-ivory">{p!.licenseType}</strong> 영업허가를 받은 매장입니다. 이 업종으로 예약 문의를 연결합니다.
+          </>
+        ) : verified ? (
+          <>
+            현재 확인된 제휴 매장 <strong className="text-ivory">{p!.name ?? ""}</strong>은 <strong className="text-ivory">{p!.licenseType}</strong>
+            으로 허가된 매장이라 {label} 예약으로는 연결하지 않습니다. {label}으로 허가된 제휴 매장이 확인되면 이곳에 안내합니다. 업종을 정하지 않으셨다면
+            ‘상담 후 결정’으로 문의해 주세요.
           </>
         ) : (
           <>

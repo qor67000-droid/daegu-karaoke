@@ -4,6 +4,7 @@ import { SubPage } from "@/components/subpage";
 import { FaqList } from "@/components/sections";
 import { JsonLd, SectionHeading } from "@/components/ui";
 import { CheckList, TypeInquiry } from "@/components/type-inquiry";
+import { PartnerVenueSection } from "@/components/partner-venue";
 
 export const metadata = buildMetadata("/yuheung-jujeom/");
 
@@ -12,7 +13,7 @@ export const metadata = buildMetadata("/yuheung-jujeom/");
  * 근거: 식품위생법 시행령 제21조 제8호 라목·제22조·제23조, 개별소비세법 제1조 제4항, 청소년보호법.
  * 제휴 매장의 허가 업종·가격·영업시간은 확인 전이므로 쓰지 않는다.
  */
-const MODIFIED = "2026-11-07";
+const MODIFIED = "2026-11-27";
 
 const FAQ = [
   {
@@ -151,6 +152,8 @@ export default function Page() {
           에 정리했습니다.
         </p>
       </section>
+
+      <PartnerVenueSection variant="compact" />
 
       <TypeInquiry type="yuheung" label="유흥주점" />
 

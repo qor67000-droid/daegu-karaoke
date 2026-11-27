@@ -4,7 +4,8 @@ import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { ClickTracker } from "@/components/analytics";
 import { ReservationForm } from "@/components/reservation-form";
-import { operator } from "@/config/site";
+import { operator, partners } from "@/config/site";
+import { PhotoGallery } from "@/components/photo-gallery";
 
 const el = document.createElement("div");
 el.hidden = true;
@@ -24,4 +25,15 @@ if (form?.parentElement && operator.smsNumber) {
     ),
   );
   form.replaceWith(host);
+}
+
+// 제휴 매장 사진 갤러리 (확대 보기)
+const gal = document.querySelector<HTMLElement>("[data-photo-gallery]");
+if (gal && partners[0]?.photos.length) {
+  const locale = (document.body.dataset.locale || "ko") as Parameters<typeof PhotoGallery>[0]["locale"];
+  const host = document.createElement("div");
+  host.setAttribute("data-photo-gallery", "");
+  const root = createRoot(host);
+  flushSync(() => root.render(<PhotoGallery photos={partners[0]!.photos} locale={locale} />));
+  gal.replaceWith(host);
 }

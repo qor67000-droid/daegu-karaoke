@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: "제휴 매장은 어디에 있나요?",
-    a: "현재 예약을 연결하는 제휴 매장은 대구광역시 수성구 동대구로 117에 있습니다. 매장명, 영업신고 업종, 영업시간, 요금은 확인되는 대로 이 페이지에 게시합니다.",
+    a: "현재 예약을 연결하는 제휴 매장은 대구광역시 수성구 동대구로 117, 황금동 황금호텔 별관 3층의 유흥주점 더크라운입니다. 운영자의 직영점이 아닌 제휴 매장이며, 영업시간은 오후 6시부터 다음 날 오전 6시까지입니다. 요금은 공개하지 않고 예약 문의 시 안내하며, 추가 비용과 부가세는 별도입니다.",
   },
   {
     q: "미성년자도 예약할 수 있나요?",
@@ -46,7 +46,7 @@ export default function ReservationPage() {
   return (
     <SubPage
       path="/reservation/"
-      modified="2026-11-05"
+      modified="2026-11-27"
       lead={
         <>
           대구 지역 유흥주점·단란주점 이용을 위한 <strong className="text-ivory">독립 운영 예약 문의 서비스</strong>입니다. 희망 업종과 날짜·시간·인원을
@@ -143,7 +143,10 @@ export default function ReservationPage() {
             <dl className="space-y-3">
               <div>
                 <dt className="eyebrow mb-1">제휴 매장 소재지</dt>
-                <dd className="text-lg">{p.address}</dd>
+                <dd className="text-lg">
+                  {p.address}
+                  {p.addressDetail ? `, ${p.addressDetail}` : ""}
+                </dd>
               </div>
               <div>
                 <dt className="eyebrow mb-1">영업신고 업종</dt>
@@ -154,9 +157,16 @@ export default function ReservationPage() {
               <div>
                 <dt className="eyebrow mb-1">매장 정보</dt>
                 <dd className="text-sm text-mute">
-                  {p.name && p.licenseVerified
-                    ? `${p.name} · ${p.licenseType}`
-                    : "매장명·영업시간·요금·사진은 확인되는 대로 게시합니다. 예약 안내 시 문의해 주시면 확인된 내용을 알려드립니다."}
+                  {p.name && p.licenseVerified ? (
+                    <>
+                      {p.name} · 영업시간 {p.hours} · 객실 {p.rooms}개(객실별 최대 {p.maxPerRoom}명) · 요금 {p.priceNote}, {p.extraCostNote}.{" "}
+                      <Link href="/#partner" className="text-gold-2 underline underline-offset-4 hover:text-ivory">
+                        객실 사진·시설 보기
+                      </Link>
+                    </>
+                  ) : (
+                    "매장명·영업시간·요금·사진은 확인되는 대로 게시합니다. 예약 안내 시 문의해 주시면 확인된 내용을 알려드립니다."
+                  )}
                 </dd>
               </div>
             </dl>

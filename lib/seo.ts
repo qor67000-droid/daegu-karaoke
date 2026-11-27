@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, operator, absoluteUrl, brand, fullAddress, SCHEMA_DAY, baseUrl, businessReady } from "@/lib/site";
+import { site, operator, absoluteUrl, brand, fullAddress, SCHEMA_DAY, baseUrl, businessReady, partners } from "@/lib/site";
 import { getRoute, groupRoutes, isIndexable, routeLocale, routes, type RouteDef } from "@/lib/routes";
 import { CONTENT } from "@/lib/i18n";
 import { getLocale, type LocaleKey } from "@/lib/i18n/locales";
@@ -172,5 +172,38 @@ export function faqLd(items: FaqItem[]): Json | null {
       name: i.q,
       acceptedAnswer: { "@type": "Answer", text: i.a },
     })),
+  };
+}
+
+/**
+ * 제휴 매장(더크라운) 구조화 데이터.
+ * - 운영자(예약 안내 서비스)와 별개 엔터티로 표현한다. publisher/provider 로 연결하지 않는다.
+ * - telephone 없음: 010-2464-6135 는 운영자의 예약 문의 번호이지 매장 공식 번호가 아니다.
+ * - 가격·리뷰·별점·좌표·영업요일 없음 (미확인). 영업시간은 요일(휴무일)이 확인되지 않아 openingHoursSpecification 을 만들지 않는다.
+ * - 유형: BarOrPub (schema.org LocalBusiness > FoodEstablishment). 유흥주점은 주류를 주로 판매하는 업종.
+ */
+export function partnerLd(): Json | null {
+  const p = partners[0];
+  if (!p?.name || !p.licenseVerified || !p.publishConsent) return null;
+  const services = [...(p.services ?? []), ...(p.sameDay ? ["당일 예약"] : [])];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "@id": `${baseUrl()}/#partner-the-crown`,
+    name: p.name,
+    description: `대구 수성구 황금동 황금호텔 별관 3층의 유흥주점(${p.licenseAuthority} 영업허가). 객실 ${p.rooms}개, 객실별 최대 ${p.maxPerRoom}명.`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: `동대구로 117, ${p.addressDetail?.replace(/^황금동\s*/, "") ?? ""}`.replace(/, $/, ""),
+      addressLocality: "수성구",
+      addressRegion: "대구광역시",
+      addressCountry: "KR",
+    },
+    ...(p.openedOn ? { foundingDate: p.openedOn } : {}),
+    ...(p.photos.length ? { image: p.photos.map((ph) => absoluteUrl(`/images/the-crown/${ph.file}-${ph.widths[ph.widths.length - 1]}.webp`)) } : {}),
+    ...(p.services?.includes("카드 결제") ? { paymentAccepted: "카드" } : {}),
+    amenityFeature: services
+      .filter((s) => s !== "카드 결제")
+      .map((s) => ({ "@type": "LocationFeatureSpecification", name: s, value: true })),
   };
 }

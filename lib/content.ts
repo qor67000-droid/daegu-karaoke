@@ -1,4 +1,4 @@
-import { site, brand, businessReady, formatDays, formatHours, fullAddress } from "@/lib/site";
+import { partners, site, brand, businessReady, formatDays, formatHours, fullAddress } from "@/lib/site";
 import type { FaqItem } from "@/lib/types";
 
 /**
@@ -134,3 +134,27 @@ export const SERVICE_FAQ: FaqItem[] = [
     a: "아니요. 이 사이트에서는 결제나 예약금을 받지 않고, 입력한 예약 내용을 저장하지도 않습니다. 문의는 고객님이 직접 보내는 문자·메신저·전화로만 전달됩니다.",
   },
 ];
+
+/** 확인된 제휴 매장(더크라운) FAQ — config/site.ts partners[0] 의 확인된 값만 사용. 미확인(휴무일·픽업 지역·서비스 비용)은 답하지 않는다. */
+export function PARTNER_FAQ(): FaqItem[] {
+  const p = partners[0];
+  if (!p?.name || !p.licenseVerified || !p.publishConsent) return [];
+  return [
+    {
+      q: "대구 가라오케 가격은 얼마인가요?",
+      a: `제휴 매장 ${p.name}의 이용 요금은 공개하지 않으며, 예약 문의 시 날짜·인원에 맞춰 안내합니다. ${p.extraCostNote ?? ""}입니다. 확인되지 않은 가격을 사이트에 싣지 않습니다.`,
+    },
+    {
+      q: "대구 가라오케 단체룸이 있나요?",
+      a: `${p.name}은 객실 ${p.rooms}개를 운영하며 객실별 최대 ${p.maxPerRoom}명까지 이용할 수 있습니다. 인원이 많으면 문의하실 때 인원을 알려 주세요.`,
+    },
+    {
+      q: "대구 가라오케 당일 예약이 되나요?",
+      a: `${p.name}은 당일 예약이 가능합니다. 영업시간(${p.hours}) 중 남은 객실이 있는지는 문의하시면 확인해 드립니다.`,
+    },
+    {
+      q: "주차나 대리운전이 되나요?",
+      a: `${p.name}은 주차·발렛파킹·픽업·대리운전이 가능합니다. 이용 비용과 픽업 가능 지역은 확인된 내용이 아니어서 문의 시 매장에 확인해 안내합니다.`,
+    },
+  ];
+}

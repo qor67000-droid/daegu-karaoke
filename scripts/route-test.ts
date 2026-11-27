@@ -266,9 +266,25 @@ async function main() {
         const h1Text = (await hp.locator("h1").first().textContent())?.replace(/\s+/g, " ").trim();
         check(`${vp.name} 홈 H1 '대구 가라오케 예약 문의'`, h1Text === "대구 가라오케 예약 문의", h1Text ?? "");
         // 기존 콘텐츠 유지 + 예약 안내 아래 배치
-        const order = await hp.evaluate(() => ["reservation", "intent", "partner", "steps", "compare", "areas", "faq"].map((id) => document.getElementById(id)?.getBoundingClientRect().top ?? -1));
-        check(`${vp.name} 예약 안내 → 업종 선택 → 제휴 매장 → 이용 절차 → 업종 요약 → 지역 → FAQ 순서`, order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1]!)), order.map(Math.round).join(" < "));
+        const order = await hp.evaluate(() => ["partner", "reservation", "intent", "steps", "compare", "areas", "faq"].map((id) => document.getElementById(id)?.getBoundingClientRect().top ?? -1));
+        check(`${vp.name} 제휴 매장 → 예약 안내 → 업종 선택 → 이용 절차 → 업종 요약 → 지역 → FAQ 순서`, order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1]!)), order.map(Math.round).join(" < "));
+        // ── 제휴 매장 사진: 실제 로딩·alt·크기 명시·lazy·확대 보기 ──
+        await hp.locator('[data-testid="partner-gallery"]').scrollIntoViewIfNeeded();
+        await hp.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('[data-testid="partner-gallery"] img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15_000 }).catch(() => {});
+        const imgs = await hp.locator('[data-testid="partner-gallery"] img').evaluateAll((els) =>
+          (els as HTMLImageElement[]).map((i) => ({ src: i.currentSrc, w: i.naturalWidth, alt: i.alt, wa: i.getAttribute("width"), ha: i.getAttribute("height"), lazy: i.loading, ratio: i.naturalWidth / i.naturalHeight, attrRatio: Number(i.getAttribute("width")) / Number(i.getAttribute("height")) })),
+        );
+        check(`${vp.name} 제휴 매장 사진 4장 실제 로딩`, imgs.length === 4 && imgs.every((i) => i.w > 0), imgs.map((i) => `${i.src.split("/").pop()}:${i.w}`).join(" "));
+        check(`${vp.name} 사진 alt 고유·비어 있지 않음`, imgs.every((i) => i.alt.length > 10) && new Set(imgs.map((i) => i.alt)).size === 4);
+        check(`${vp.name} 사진 width/height 명시·원본 비율 유지·lazy`, imgs.every((i) => i.wa && i.ha && i.lazy === "lazy" && Math.abs(i.ratio - i.attrRatio) < 0.01));
+        await hp.locator('[data-testid="partner-gallery"] a').nth(1).click();
+        const dlgOpen = await hp.locator('[data-testid="photo-dialog"]').evaluate((d) => (d as HTMLDialogElement).open);
+        const big = await hp.locator('[data-testid="photo-dialog"] img').evaluate((i) => (i as HTMLImageElement).naturalWidth).catch(() => 0);
+        await hp.locator('[data-testid="photo-close"]').click();
+        const dlgClosed = !(await hp.locator('[data-testid="photo-dialog"]').evaluate((d) => (d as HTMLDialogElement).open));
+        check(`${vp.name} 사진 확대 보기 열기·닫기`, dlgOpen && big >= 1000 && dlgClosed, `open=${dlgOpen} w=${big} closed=${dlgClosed}`);
         // 실제 클릭 이동
+        await hero.scrollIntoViewIfNeeded();
         await hero.click();
         const movedRsv = await hp.waitForURL(`${origin}${basePath}/reservation/`, { timeout: 10_000 }).then(() => true).catch(() => false);
         check(`${vp.name} 예약 문의하기 클릭 → 예약 페이지 이동`, movedRsv, hp.url().slice(origin.length));
@@ -306,7 +322,8 @@ async function main() {
           const dp = await ctx.newPage();
           await dp.goto(root + path, { waitUntil: "networkidle" });
           check(`${vp.name} ${path} 희망 업종 '${label}' 사전 선택`, await dp.locator(`[data-testid="rsv-type-${key}"]`).isChecked());
-          check(`${vp.name} ${path} 제휴 매장 업종 미확인 표시`, ((await dp.locator('[data-testid="type-partner-status"]').textContent()) ?? "").includes("확인 중"));
+          const st = (await dp.locator('[data-testid="type-partner-status"]').textContent()) ?? "";
+          check(`${vp.name} ${path} 제휴 매장 업종 안내 (유흥주점만 연결)`, key === "yuheung" ? st.includes("더크라운") && st.includes("유흥주점") : st.includes("연결하지 않습니다"), st.slice(0, 60));
           const d = new Date(Date.now() + 3 * 86400_000 + 9 * 3600_000).toISOString().slice(0, 10);
           await dp.fill('input[name="date"]', d);
           await dp.selectOption('select[name="time"]', "21:00");

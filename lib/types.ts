@@ -124,5 +124,30 @@ export interface PartnerVenue {
   licenseVerified: boolean;
   hours: string | null;
   priceNote: string | null;
-  photos: Photo[];
+  photos: PartnerPhoto[];
+  /** 아래는 확인된 경우에만 채운다 (사업자등록증·영업허가증 등으로 확인). 미확인 항목은 null/빈 배열 */
+  addressDetail?: string | null;
+  licenseAuthority?: string | null;
+  openedOn?: string | null;
+  areaM2?: number | null;
+  rooms?: number | null;
+  maxPerRoom?: number | null;
+  timeLimit?: string | null;
+  /** 제공 가능한 서비스 (비용·지역 등 조건은 미확인이면 쓰지 않음) */
+  services?: string[];
+  extraCostNote?: string | null;
+  sameDay?: boolean;
+  /** 매장 상호·사진 공개 동의 확보 여부 */
+  publishConsent?: boolean;
+}
+
+/** 제휴 매장 실사진: public/images/the-crown/<file>-<w>.webp (EXIF 제거) */
+export interface PartnerPhoto {
+  file: string;
+  /** 생성된 너비들 (작은 것 → 큰 것) */
+  widths: number[];
+  width: number;
+  height: number;
+  /** 언어별 alt (사진에 실제로 보이는 것만) */
+  alt: { ko: string; en: string; ja: string; "zh-cn": string; "zh-tw": string; "zh-hk": string };
 }
