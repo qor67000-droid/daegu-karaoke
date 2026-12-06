@@ -8,7 +8,10 @@ import type { LocaleKey } from "@/lib/i18n/locales";
  * 제휴 매장 실사진 갤러리.
  * - <img srcset> + width/height 명시(CLS 방지) + loading="lazy"(첫 화면 밖)
  * - 확대 보기: <dialog>. JS가 없으면 링크가 원본 크기 WebP 파일을 그대로 연다(검색엔진도 링크·이미지를 수집 가능).
+ * - 사진 보호(이 갤러리 한정): 우클릭 메뉴·드래그 차단, 모바일 길게 누르기 메뉴 억제(.photo-protect, globals.css).
+ *   완전한 차단은 불가능(개발자 도구·캡처·네트워크로 저장 가능). 크롤링용 <img>/href는 유지한다.
  */
+const block = (e: { preventDefault: () => void }) => e.preventDefault();
 const BASE = (() => {
   const raw = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/^\/+|\/+$/g, "");
   return raw ? `/${raw}` : "";
@@ -39,7 +42,12 @@ export function PhotoGallery({ photos, locale = "ko" }: { photos: PartnerPhoto[]
   const cur = open !== null ? photos[open] : null;
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="partner-gallery">
+      <ul
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+        data-testid="partner-gallery"
+        onContextMenu={block}
+        onDragStart={block}
+      >
         {photos.map((p, i) => {
           const max = p.widths[p.widths.length - 1]!;
           return (
@@ -50,7 +58,7 @@ export function PhotoGallery({ photos, locale = "ko" }: { photos: PartnerPhoto[]
                   e.preventDefault();
                   setOpen(i);
                 }}
-                className="group block overflow-hidden rounded-xl border border-line focus-visible:outline-2 focus-visible:outline-gold"
+                className="photo-protect group overflow-hidden rounded-xl border border-line focus-visible:outline-2 focus-visible:outline-gold"
                 aria-label={`${p.alt[locale]} — ${L.open}`}
                 data-track="click_photo"
               >
@@ -63,6 +71,7 @@ export function PhotoGallery({ photos, locale = "ko" }: { photos: PartnerPhoto[]
                   alt={p.alt[locale]}
                   loading="lazy"
                   decoding="async"
+                  draggable={false}
                   className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </a>
@@ -81,14 +90,17 @@ export function PhotoGallery({ photos, locale = "ko" }: { photos: PartnerPhoto[]
         data-testid="photo-dialog"
       >
         {cur && (
-          <figure className="relative">
+          <figure className="relative" onContextMenu={block} onDragStart={block}>
+            <span className="photo-protect rounded-xl">
             <img
               src={src(cur, cur.widths[cur.widths.length - 1]!)}
               width={cur.width}
               height={cur.height}
               alt={cur.alt[locale]}
+              draggable={false}
               className="max-h-[82vh] w-auto rounded-xl object-contain"
             />
+            </span>
             <figcaption className="mt-2 text-center text-sm text-ivory/85">{cur.alt[locale]}</figcaption>
             <div className="mt-3 flex justify-center gap-2">
               <button type="button" className="btn-ghost" onClick={() => setOpen((open! + photos.length - 1) % photos.length)}>

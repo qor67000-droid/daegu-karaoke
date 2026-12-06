@@ -105,3 +105,27 @@
       radial-gradient(ellipse 80% 60% at 70% 10%, rgb(75 22 38 / 0.55), transparent 60%),
       radial-gradient(ellipse 60% 50% at 10% 90%, rgb(201 169 107 / 0.12), transparent 60%);
   }
+
+/*
+ * 객실 사진 보호(갤러리·확대 보기 한정). 완전한 차단은 불가능하며 일반 사용자의 손쉬운 저장만 줄인다.
+ * - 투명 오버레이(::after)가 이미지 위를 덮어 우클릭·길게 누르기 대상이 <img>가 아니게 한다(JS 없이도 동작).
+ * - iOS Safari 길게 누르기 메뉴(-webkit-touch-callout) 끔, 선택·드래그 끔.
+ * - <img>와 src/srcset/alt는 그대로라 검색엔진 이미지 수집에는 영향 없음.
+ */
+.photo-protect {
+  position: relative;
+  display: block;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.photo-protect img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+.photo-protect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}

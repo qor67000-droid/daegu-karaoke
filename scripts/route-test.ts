@@ -277,7 +277,42 @@ async function main() {
         check(`${vp.name} 제휴 매장 사진 4장 실제 로딩`, imgs.length === 4 && imgs.every((i) => i.w > 0), imgs.map((i) => `${i.src.split("/").pop()}:${i.w}`).join(" "));
         check(`${vp.name} 사진 alt 고유·비어 있지 않음`, imgs.every((i) => i.alt.length > 10) && new Set(imgs.map((i) => i.alt)).size === 4);
         check(`${vp.name} 사진 width/height 명시·원본 비율 유지·lazy`, imgs.every((i) => i.wa && i.ha && i.lazy === "lazy" && Math.abs(i.ratio - i.attrRatio) < 0.01));
+        // ── 사진 보호: 갤러리 한정 우클릭·드래그 차단, 오버레이, 크롤링용 href 유지, 다른 영역 영향 없음 ──
+        // (tsx가 이름 있는 함수에 __name을 주입하므로 evaluate 안에서는 이름 있는 함수 선언을 쓰지 않는다)
+        const guard = await hp.evaluate(() => {
+          const imgs = [...document.querySelectorAll<HTMLImageElement>('[data-testid="partner-gallery"] img')];
+          const prevented: Record<string, boolean> = { contextmenu: true, dragstart: true };
+          for (const type of ["contextmenu", "dragstart"]) {
+            for (const i of imgs) {
+              const ev = new MouseEvent(type, { bubbles: true, cancelable: true });
+              i.dispatchEvent(ev);
+              if (!ev.defaultPrevented) prevented[type] = false;
+            }
+          }
+          const outEv = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+          document.querySelector("h1")!.dispatchEvent(outEv);
+          let covered = true;
+          for (const i of imgs) {
+            const r = i.getBoundingClientRect();
+            const top = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 40));
+            if (top && top.tagName === "IMG") covered = false;
+          }
+          const cs = getComputedStyle(imgs[0]!.closest("a")!);
+          return {
+            ctx: prevented.contextmenu,
+            drag: prevented.dragstart,
+            draggable: imgs.every((i) => i.draggable === false),
+            covered,
+            noSelect: cs.userSelect === "none",
+            href: imgs.every((i) => /\/images\/the-crown\/.+\.webp$/.test(i.closest("a")!.getAttribute("href") ?? "")),
+            outside: !outEv.defaultPrevented,
+          };
+        });
+        check(`${vp.name} 사진 보호: 우클릭·드래그 차단(갤러리 한정)`, guard.ctx && guard.drag && guard.draggable && guard.outside, JSON.stringify(guard));
+        check(`${vp.name} 사진 보호: 오버레이·선택 해제, 크롤링용 링크 유지`, guard.noSelect && guard.href && guard.covered, JSON.stringify(guard));
         await hp.locator('[data-testid="partner-gallery"] a').nth(1).click();
+        const dlgGuard = await hp.locator('[data-testid="photo-dialog"] img').evaluate((i) => { const ev = new MouseEvent("contextmenu", { bubbles: true, cancelable: true }); i.dispatchEvent(ev); return ev.defaultPrevented && (i as HTMLImageElement).draggable === false; }).catch(() => false);
+        check(`${vp.name} 사진 보호: 확대 보기 우클릭 차단`, dlgGuard);
         const dlgOpen = await hp.locator('[data-testid="photo-dialog"]').evaluate((d) => (d as HTMLDialogElement).open);
         const big = await hp.locator('[data-testid="photo-dialog"] img').evaluate((i) => (i as HTMLImageElement).naturalWidth).catch(() => 0);
         await hp.locator('[data-testid="photo-close"]').click();
