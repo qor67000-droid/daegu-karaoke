@@ -7,12 +7,57 @@ import { localePath } from "@/lib/i18n/locales";
 import { SectionHeading } from "@/components/ui";
 import { OperatorButtons } from "@/components/contact";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { VENUE_TEXT } from "@/lib/i18n/venue-text";
+
+/** 매장 단독 페이지로 가는 링크 문구 */
+const VENUE_LINK: Record<LocaleKey, string> = {
+  ko: "요금·객실·위치·예약 방법 자세히 보기",
+  en: "prices, rooms, location and how to book",
+  ja: "料金・個室・場所・予約方法を詳しく見る",
+  "zh-cn": "查看价格、包厢、位置和预订方法",
+  "zh-tw": "查看價格、包廂、位置與預約方式",
+  "zh-hk": "查看收費、房間、位置及預約方法",
+};
 
 /** 확인된 제휴 매장(상호·허가 업종 확인 + 공개 동의)이 있을 때만 true */
 export const verifiedPartner = () => {
   const p = partners[0];
   return p && p.name && p.licenseVerified && p.publishConsent ? p : null;
 };
+
+/**
+ * 공개 승인된 요금(2026-12-06): 기본 주대 + 별도 항목 + "전체 금액 아님" + 최종 금액 상담 안내.
+ * 기본 주대만 단독으로 보이지 않도록 항상 네 요소를 한 묶음으로 렌더링한다.
+ */
+export function PartnerPrice({ locale = "ko", headingLevel = "h3" }: { locale?: LocaleKey; headingLevel?: "h2" | "h3" }) {
+  const p = verifiedPartner();
+  if (!p?.price) return null;
+  const pr = PARTNER_TEXT[locale].pricing;
+  const H = headingLevel;
+  return (
+    <div className="rounded-2xl border border-gold/50 bg-ink/60 p-6" data-testid="partner-price">
+      <H className={H === "h2" ? "h-display text-2xl" : "text-sm tracking-widest text-mute"}>{pr.title}</H>
+      <dl className="mt-4 divide-y divide-line text-sm">
+        <div className="flex items-baseline justify-between gap-4 py-3">
+          <dt className="text-ivory">{pr.baseLabel}</dt>
+          <dd className="h-display text-2xl text-gold-2" data-testid="partner-price-base">
+            {pr.baseValue}
+          </dd>
+        </div>
+        {pr.items.map((it) => (
+          <div key={it} className="flex items-baseline justify-between gap-4 py-3">
+            <dt className="text-ivory">{it}</dt>
+            <dd className="font-semibold text-mute">{pr.separateLabel}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-sm font-semibold text-ivory" data-testid="partner-price-not-total">
+        {pr.notTotal}
+      </p>
+      <p className="mt-1 text-sm text-mute">{pr.final}</p>
+    </div>
+  );
+}
 
 type OpLabels = { call: string; sms: string; kakao: string; line: string; telegram: string };
 
@@ -98,6 +143,9 @@ export function PartnerVenueSection({
           </a>
         </div>
       </div>
+      <div className="mt-6">
+        <PartnerPrice locale={locale} />
+      </div>
       <p className="mt-4 text-sm text-mute" data-testid="partner-disclaimer">
         {t.disclaimer}
       </p>
@@ -109,15 +157,11 @@ export function PartnerVenueSection({
           <div className="mt-5">
             <OperatorButtons set="all" labels={opLabels} />
           </div>
-          {variant === "compact" && (
-            <p className="mt-4 text-sm text-mute">
-              객실 사진과 시설 안내는{" "}
-              <Link href={`${localePath(locale, "home")}#partner`} className="text-gold-2 underline underline-offset-4 hover:text-ivory">
-                홈의 더크라운 소개
-              </Link>
-              에서 볼 수 있습니다.
-            </p>
-          )}
+          <p className="mt-4 text-sm">
+            <Link href={localePath(locale, "venue")} className="font-semibold text-gold-2 underline underline-offset-4 hover:text-ivory" data-testid="partner-venue-link">
+              {VENUE_TEXT[locale].nav} — {VENUE_LINK[locale]} →
+            </Link>
+          </p>
         </div>
       )}
     </section>

@@ -318,6 +318,30 @@ async function main() {
         await hp.locator('[data-testid="photo-close"]').click();
         const dlgClosed = !(await hp.locator('[data-testid="photo-dialog"]').evaluate((d) => (d as HTMLDialogElement).open));
         check(`${vp.name} 사진 확대 보기 열기·닫기`, dlgOpen && big >= 1000 && dlgClosed, `open=${dlgOpen} w=${big} closed=${dlgClosed}`);
+        // ── 더크라운 단독 페이지(한국어·일본어): 요금 묶음 노출, 사진 보호, 예약 버튼, 홈 → 매장 페이지 링크 ──
+        const venueLinkHref = await hp.locator('[data-testid="partner-venue-link"]').first().getAttribute("href");
+        check(`${vp.name} 홈 → 더크라운 페이지 링크`, venueLinkHref === `${basePath}/the-crown/`, String(venueLinkHref));
+        for (const vpath of ["/the-crown/", "/ja/the-crown/"]) {
+          const vpg = await ctx.newPage();
+          await vpg.goto(root + vpath, { waitUntil: "networkidle" });
+          const priceBox = vpg.locator('[data-testid="partner-price"]').first();
+          const notTotalVisible = await vpg.locator('[data-testid="partner-price-not-total"]').first().isVisible();
+          const priceText = (await priceBox.textContent()) ?? "";
+          const vGuard = await vpg.locator('[data-testid="partner-gallery"] img').first().evaluate((i) => {
+            const ev = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+            i.dispatchEvent(ev);
+            return ev.defaultPrevented;
+          });
+          const btns = await vpg.locator('[data-testid="venue-reserve"] a[data-track]').evaluateAll((els) => els.map((e) => e.getAttribute("data-track")));
+          const overflow = await vpg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+          check(
+            `${vp.name} ${vpath} 요금(기본 주대+별도+전체 금액 아님) 표시`,
+            notTotalVisible && (vpath === "/the-crown/" ? /25만 원/.test(priceText) && /룸비/.test(priceText) && /접객원 TC/.test(priceText) && /부가세/.test(priceText) : /25万ウォン/.test(priceText)),
+            priceText.replace(/\s+/g, " ").slice(0, 80),
+          );
+          check(`${vp.name} ${vpath} 사진 보호·연락 버튼 5종·가로 넘침 없음`, vGuard && ["click_call", "click_sms", "click_kakao", "click_line", "click_telegram"].every((t) => btns.includes(t)) && overflow <= 1, `${btns.join(",")} overflow=${overflow}`);
+          await vpg.close();
+        }
         // 실제 클릭 이동
         await hero.scrollIntoViewIfNeeded();
         await hero.click();

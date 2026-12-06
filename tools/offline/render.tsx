@@ -30,9 +30,11 @@ import * as Contact from "@/app/(ko)/contact/page";
 import * as Reservation from "@/app/(ko)/reservation/page";
 import * as Yuheung from "@/app/(ko)/yuheung-jujeom/page";
 import * as Danran from "@/app/(ko)/danran-jujeom/page";
+import * as TheCrown from "@/app/(ko)/the-crown/page";
 import LocaleLayout, { generateStaticParams as localeParams } from "@/app/[locale]/layout";
 import * as LocaleHomePage from "@/app/[locale]/page";
 import * as LocaleRsvPage from "@/app/[locale]/reservation/page";
+import * as LocaleVenuePage from "@/app/[locale]/the-crown/page";
 import NotFound, { metadata as nfMeta } from "@/app/not-found";
 import { routes, routeLocale } from "@/lib/routes";
 import { getLocale } from "@/lib/i18n/locales";
@@ -160,6 +162,7 @@ const MODULES: Record<string, { default: () => React.ReactNode; metadata: Metada
   "/reservation/": Reservation,
   "/yuheung-jujeom/": Yuheung,
   "/danran-jujeom/": Danran,
+  "/the-crown/": TheCrown,
 };
 async function main() {
 const g = globalThis as { __OFFLINE_PATHNAME__?: string };
@@ -172,7 +175,7 @@ for (const r of routes) {
     const seg = getLocale(routeLocale(r)).segment!;
     if (!localeSegs.has(seg)) throw new Error(`offline render: generateStaticParams 에 ${seg} 없음`);
     const params = Promise.resolve({ locale: seg });
-    const mod = r.group === "reservation" ? LocaleRsvPage : LocaleHomePage;
+    const mod = r.group === "reservation" ? LocaleRsvPage : r.group === "venue" ? LocaleVenuePage : LocaleHomePage;
     const page = await mod.default({ params });
     const tree = await LocaleLayout({ children: page, params });
     renderPage(file, tree, await mod.generateMetadata({ params }));

@@ -38,8 +38,8 @@ export const LOCALES: readonly LocaleDef[] = [
 ] as const;
 
 /** 번역이 제공되는 페이지 묶음. 각 언어에서 같은 sub 경로를 쓴다. */
-export type PageGroup = "home" | "reservation";
-export const PAGE_GROUPS: Record<PageGroup, string> = { home: "", reservation: "reservation/" };
+export type PageGroup = "home" | "reservation" | "venue";
+export const PAGE_GROUPS: Record<PageGroup, string> = { home: "", reservation: "reservation/", venue: "the-crown/" };
 
 export const getLocale = (key: LocaleKey): LocaleDef => {
   const l = LOCALES.find((x) => x.key === key);
@@ -66,7 +66,7 @@ export const localeFromSegment = (seg: string | undefined | null): IntlLocaleKey
 
 /**
  * 현재 경로(basePath 제외) → 다른 언어의 대응 경로.
- * 번역된 페이지 묶음(home, reservation)이면 같은 페이지로, 아니면 그 언어의 홈으로 보낸다.
+ * 번역된 페이지 묶음(home, reservation, venue)이면 같은 페이지로, 아니면 그 언어의 홈으로 보낸다.
  */
 export function switchPath(pathname: string, target: LocaleKey): string {
   const p = pathname.endsWith("/") ? pathname : `${pathname}/`;

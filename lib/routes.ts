@@ -1,5 +1,6 @@
-import { site, operator, brand, businessReady, isProduction, reservationReady } from "@/lib/site";
+import { site, operator, brand, businessReady, isProduction, reservationReady, partners } from "@/lib/site";
 import { CONTENT } from "@/lib/i18n";
+import { VENUE_TEXT } from "@/lib/i18n/venue-text";
 import { localePath, publishedIntlLocales, type LocaleKey, type PageGroup } from "@/lib/i18n/locales";
 
 /**
@@ -28,6 +29,12 @@ export interface RouteDef {
   /** 다른 언어 버전이 있는 페이지 묶음 → hreflang 상호 참조 대상 */
   group?: PageGroup;
 }
+
+/** 확인된 제휴 매장(상호·허가 업종 확인 + 공개 동의)이 있고 예약 문의를 받을 수 있을 때만 매장 페이지 공개 */
+const venueReady = () => {
+  const p = partners[0];
+  return reservationReady() && Boolean(p?.name && p.licenseVerified && p.publishConsent);
+};
 
 const b = () => (brand() ? ` | ${brand()}` : "");
 const area = () => [site.address.district, site.address.dong].filter(Boolean).join(" ");
@@ -105,6 +112,20 @@ export const routes: RouteDef[] = [
       "희망 업종(유흥주점·단란주점)과 날짜·시간·인원을 남기면 대구 수성구 제휴 매장의 이용 가능 여부를 확인해 연락드립니다. 전화·문자·카카오톡·LINE·텔레그램으로 문의할 수 있습니다.",
     h1: () => "대구 유흥주점·단란주점 예약 문의",
     hasContent: () => reservationReady(),
+    priority: 0.9,
+  },
+
+  /* ───────── 제휴 매장 단독 페이지 (6개 언어, hreflang 상호 참조) ───────── */
+  {
+    path: "/the-crown/",
+    kind: "service",
+    nav: VENUE_TEXT.ko.nav,
+    headerFrom: "xl",
+    group: "venue",
+    title: () => VENUE_TEXT.ko.metaTitle,
+    description: () => VENUE_TEXT.ko.metaDescription,
+    h1: () => VENUE_TEXT.ko.h1,
+    hasContent: venueReady,
     priority: 0.9,
   },
 
@@ -217,6 +238,18 @@ for (const l of publishedIntlLocales()) {
       priority: 0.7,
       locale: l.key,
       group: "reservation",
+    },
+    {
+      path: localePath(l.key, "venue"),
+      kind: "service",
+      nav: VENUE_TEXT[l.key].nav,
+      title: () => VENUE_TEXT[l.key].metaTitle,
+      description: () => VENUE_TEXT[l.key].metaDescription,
+      h1: () => VENUE_TEXT[l.key].h1,
+      hasContent: venueReady,
+      priority: 0.7,
+      locale: l.key,
+      group: "venue",
     },
   );
 }

@@ -135,14 +135,14 @@ export const SERVICE_FAQ: FaqItem[] = [
   },
 ];
 
-/** 확인된 제휴 매장(더크라운) FAQ — config/site.ts partners[0] 의 확인된 값만 사용. 미확인(휴무일·픽업 지역·서비스 비용)은 답하지 않는다. */
+/** 확인된 제휴 매장(더크라운) FAQ — config/site.ts partners[0] 의 확인된 값만 사용. 미확인(휴무일·픽업 지역·서비스 비용·기본 주대 구성·룸비/TC 금액)은 답하지 않는다. */
 export function PARTNER_FAQ(): FaqItem[] {
   const p = partners[0];
   if (!p?.name || !p.licenseVerified || !p.publishConsent) return [];
   return [
     {
       q: "대구 가라오케 가격은 얼마인가요?",
-      a: `제휴 매장 ${p.name}의 이용 요금은 공개하지 않으며, 예약 문의 시 날짜·인원에 맞춰 안내합니다. ${p.extraCostNote ?? ""}입니다. 확인되지 않은 가격을 사이트에 싣지 않습니다.`,
+      a: `제휴 매장 ${p.name}의 기본 주대는 25만 원입니다. 룸비, 접객원 TC, 부가세는 별도이므로 기본 주대가 전체 이용 금액은 아닙니다. 최종 이용 금액은 예약 상담 시 안내합니다.`,
     },
     {
       q: "대구 가라오케 단체룸이 있나요?",

@@ -124,6 +124,8 @@ export interface PartnerVenue {
   licenseVerified: boolean;
   hours: string | null;
   priceNote: string | null;
+  /** 운영자가 공개를 승인한 요금 정보만. 기본 주대는 전체 이용 금액이 아니다(별도 항목이 더해짐). */
+  price?: { baseKrw: number; separate: string[] } | null;
   photos: PartnerPhoto[];
   /** 아래는 확인된 경우에만 채운다 (사업자등록증·영업허가증 등으로 확인). 미확인 항목은 null/빈 배열 */
   addressDetail?: string | null;

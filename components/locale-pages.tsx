@@ -19,7 +19,7 @@ import { PARTNER_TEXT } from "@/lib/i18n/partner-text";
 
 const fill = (s: string) => s.replace("{intl}", intlPhone(operator.phone));
 
-function operatorLabels(locale: IntlLocaleKey) {
+export function operatorLabels(locale: IntlLocaleKey) {
   const m = FORM_TEXT[locale].methods;
   return { call: m.call, sms: m.sms, kakao: m.kakao, line: m.line, telegram: m.telegram };
 }
@@ -351,8 +351,8 @@ export function LocaleReservation({ locale }: { locale: IntlLocaleKey }) {
                     {p.licenseVerified && p.name ? (
                       <>
                         {pt.labels.hours}: {pt.hours} · {pt.labels.rooms}: {pt.rooms} · {pt.labels.price}: {pt.price} {pt.extra}{" "}
-                        <Link href={`${localePath(locale, "home")}#partner`} className="text-gold-2 underline underline-offset-4 hover:text-ivory">
-                          {pt.photosTitle}
+                        <Link href={localePath(locale, "venue")} className="text-gold-2 underline underline-offset-4 hover:text-ivory">
+                          {pt.name} — {pt.pricing.title} · {pt.photosTitle}
                         </Link>
                       </>
                     ) : (

@@ -104,7 +104,10 @@ export const partners: PartnerVenue[] = [
     rooms: 6,
     maxPerRoom: 20,
     timeLimit: "시간 제한 없음",
-    priceNote: "비공개 — 예약 문의 시 안내",
+    // 2026-12-06 운영자 공개 승인: 기본 주대 25만 원 / 룸비·접객원 TC·부가세 별도 / 최종 금액은 예약 상담 시 안내.
+    // 기본 주대의 구성(주류 종류·수량)·적용 단위·룸비/TC 금액·할인은 미확인 → 쓰지 않는다.
+    priceNote: "기본 주대 25만 원 (룸비·접객원 TC·부가세 별도, 최종 이용 금액은 예약 상담 시 안내)",
+    price: { baseKrw: 250000, separate: ["룸비", "접객원 TC", "부가세"] },
     extraCostNote: "추가 비용 및 부가세 별도",
     services: ["주차", "발렛파킹", "픽업", "대리운전", "카드 결제"],
     sameDay: true,

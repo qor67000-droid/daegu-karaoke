@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: "제휴 매장은 어디에 있나요?",
-    a: "현재 예약을 연결하는 제휴 매장은 대구광역시 수성구 동대구로 117, 황금동 황금호텔 별관 3층의 유흥주점 더크라운입니다. 운영자의 직영점이 아닌 제휴 매장이며, 영업시간은 오후 6시부터 다음 날 오전 6시까지입니다. 요금은 공개하지 않고 예약 문의 시 안내하며, 추가 비용과 부가세는 별도입니다.",
+    a: "현재 예약을 연결하는 제휴 매장은 대구광역시 수성구 동대구로 117, 황금동 황금호텔 별관 3층의 유흥주점 더크라운입니다. 운영자의 직영점이 아닌 제휴 매장이며, 영업시간은 오후 6시부터 다음 날 오전 6시까지입니다. 기본 주대는 25만 원이며 룸비·접객원 TC·부가세는 별도이고, 최종 이용 금액은 예약 상담 시 안내합니다.",
   },
   {
     q: "미성년자도 예약할 수 있나요?",
@@ -159,9 +159,9 @@ export default function ReservationPage() {
                 <dd className="text-sm text-mute">
                   {p.name && p.licenseVerified ? (
                     <>
-                      {p.name} · 영업시간 {p.hours} · 객실 {p.rooms}개(객실별 최대 {p.maxPerRoom}명) · 요금 {p.priceNote}, {p.extraCostNote}.{" "}
-                      <Link href="/#partner" className="text-gold-2 underline underline-offset-4 hover:text-ivory">
-                        객실 사진·시설 보기
+                      {p.name} · 영업시간 {p.hours} · 객실 {p.rooms}개(객실별 최대 {p.maxPerRoom}명) · {p.priceNote}.{" "}
+                      <Link href="/the-crown/" className="text-gold-2 underline underline-offset-4 hover:text-ivory">
+                        더크라운 요금·객실·위치 자세히 보기
                       </Link>
                     </>
                   ) : (
