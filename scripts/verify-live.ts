@@ -253,7 +253,7 @@ async function main() {
       const pt = PARTNER_TEXT[l.key];
       check(`${vp} 200·색인 허용·canonical 자기 자신`, r.ok && !/<meta name="robots" content="noindex/.test(vh) && vh.includes(`<link rel="canonical" href="${absoluteUrl(vp)}"`), String(r.status));
       check(`${vp} 요금(기본 주대·별도 항목·전체 금액 아님·최종 금액 안내)`, priceOk(vh, pt.pricing.baseValue, pt.pricing.notTotal) && pt.pricing.items.every((i) => vh.includes(i)) && vh.includes(pt.pricing.final));
-      check(`${vp} hreflang 6개 언어 + x-default`, ["ko-KR", "ja-JP", "en", "zh-CN", "zh-TW", "zh-HK", "x-default"].every((h) => vh.includes(`hreflang="${h}"`)));
+      check(`${vp} hreflang 6개 언어 + x-default`, ["ko-KR", "ja-JP", "en", "zh-CN", "zh-TW", "zh-HK", "x-default"].every((h) => new RegExp(`hreflang="${h}"`, "i").test(vh)));
       check(`${vp} 사진 4장·영업시간·객실·유흥주점 표기`, (vh.match(/\/images\/the-crown\/[a-z-]+-640\.webp/g) ?? []).length >= 4 && vh.includes(pt.hours) && vh.includes(pt.rooms) && vh.includes(pt.license));
     }
     check("홈 서비스 '무료' 표기 없음", !/(픽업|발렛|대리운전)[^<]{0,20}무료|무료[^<]{0,20}(픽업|발렛|대리운전)/.test(home));
