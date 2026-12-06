@@ -281,8 +281,8 @@ async function main() {
         // (tsx가 이름 있는 함수에 __name을 주입하므로 evaluate 안에서는 이름 있는 함수 선언을 쓰지 않는다)
         const guard = await hp.evaluate(() => {
           const imgs = [...document.querySelectorAll<HTMLImageElement>('[data-testid="partner-gallery"] img')];
-          const prevented: Record<string, boolean> = { contextmenu: true, dragstart: true };
-          for (const type of ["contextmenu", "dragstart"]) {
+          const prevented = { contextmenu: true, dragstart: true };
+          for (const type of ["contextmenu", "dragstart"] as const) {
             for (const i of imgs) {
               const ev = new MouseEvent(type, { bubbles: true, cancelable: true });
               i.dispatchEvent(ev);
